@@ -1,0 +1,44 @@
+
+### 1. Login
+POST http://127.0.0.1:8000/login
+Content-Type: application/json
+
+{
+  "username": "jure",
+  "password": "123456"
+}
+
+> {%
+    client.global.set("user_uuid", response.body.user_uuid);
+%}
+
+
+### 2. Create a new chat
+POST http://127.0.0.1:8000/chat/new?user_uuid={{user_uuid}}
+Content-Type: application/json
+
+{
+  "message": "Kakšne so obveznosti zakoncev?"
+}
+
+> {%
+    client.global.set("thread_uuid", response.body.thread_uuid);
+%}
+
+
+### 3. Continue existing chat
+POST http://127.0.0.1:8000/chat/{{thread_uuid}}?user_uuid={{user_uuid}}
+Content-Type: application/json
+
+{
+  "message": "In kaj velja, če se ločita?"
+}
+
+
+### 4. Ask another follow-up question
+POST http://127.0.0.1:8000/chat/{{thread_uuid}}?user_uuid={{user_uuid}}
+Content-Type: application/json
+
+{
+  "message": "Ali lahko zakonca skleneta drugačen dogovor?"
+}

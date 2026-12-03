@@ -10,3 +10,6 @@ __pycache__/
 # generated data and models
 data/chroma/
 models/
+
+# chat history (contains conversations)
+data/*.sqlite
