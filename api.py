@@ -1,15 +1,13 @@
-#!/usr/bin/env python
-# coding: utf-8
-
 # In[1]:
 from dotenv import load_dotenv
-load_dotenv()
 
+load_dotenv()
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from uuid import UUID, uuid4
 from decode import chat
+
 # In[4]:
 
 
@@ -51,7 +49,6 @@ def login(request: LoginRequest):
 # CREATE NEW CHAT THREAD
 @app.post("/chat/new")
 def new_chat(user_uuid: UUID, request: ChatRequest):
-
     user_id = str(user_uuid)
 
     if user_id not in users:
@@ -77,11 +74,10 @@ def new_chat(user_uuid: UUID, request: ChatRequest):
 # CONTINUE EXISTING CHAT THREAD
 @app.post("/chat/{thread_uuid}")
 def continue_chat(
-    thread_uuid: UUID,
-    user_uuid: UUID,
-    request: ChatRequest
+        thread_uuid: UUID,
+        user_uuid: UUID,
+        request: ChatRequest
 ):
-
     user_id = str(user_uuid)
     thread_id = str(thread_uuid)
 
@@ -108,6 +104,8 @@ def continue_chat(
 def root():
     return {"status": "API is running"}
 
+
 if __name__ == "__main__":
     import uvicorn
+
     uvicorn.run(app, host="127.0.0.1", port=8000)

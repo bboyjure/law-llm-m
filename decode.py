@@ -13,7 +13,7 @@ from langchain.tools import tool
 # In[2]:
 
 
-# 2. Embeddings: must be EXACTLY the same model and settings as in encode.ipynb
+# 2. Embeddings: must be EXACTLY the same model and settings as in encode.py
 embeddings = HuggingFaceEmbeddings(
     model_name="BAAI/bge-m3",
     model_kwargs={"device": "cuda"},
