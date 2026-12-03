@@ -1,0 +1,12 @@
+# secrets
+.env
+
+# environment / IDE
+.venv/
+.idea/
+__pycache__/
+.ipynb_checkpoints/
+
+# generated data and models
+data/chroma/
+models/
